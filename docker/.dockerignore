@@ -1,0 +1,11 @@
+# Игнорируем локальные файлы в подпапке app
+app/node_modules
+app/.next
+app/out
+app/build
+
+# Игнорируем гитовские и докеровские файлы
+.git
+README.md
+docker/
+docker-compose.yml
