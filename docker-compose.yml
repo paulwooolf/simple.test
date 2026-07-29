@@ -5,7 +5,18 @@ services:
       dockerfile: ./docker/Dockerfile
     container_name: nextjs_ts_app
     ports:
-      - "3010:3010"
+      - "3010:3000"
+    restart: always
+    environment:
+      - NODE_ENV=production
+
+  web2:
+    build:
+      context: .                         # Тот же контекст, так как проект один
+      dockerfile: ./docker/Dockerfile
+    container_name: nextjs_ts_app_2
+    ports:
+      - "3011:3000"                      # Внешний порт 3011 -> Внутренний порт 3000
     restart: always
     environment:
       - NODE_ENV=production
